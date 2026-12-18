@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7f2"><title>色构 Colorform · 模型配色工作台</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/model-viewer.min.js"></script><script defer src="models.js"></script><script defer src="render.js"></script><script defer src="palette.js"></script><script defer src="import.js"></script><script defer src="media.js"></script><script defer src="ai.js"></script><script defer src="app.js"></script><script defer src="library.js"></script>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="#" aria-label="色构首页"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>色构 <b>Colorform</b></a>
+<nav><button class="nav-active" id="studio">配色工作台</button><button id="library">模型库</button></nav>
+<button class="help" id="help"><span aria-hidden="true">?</span> 使用指南</button></div></header>
+<main>
+ <section class="heading"><div><h1>模型配色工作台<span>.</span></h1><p>选择模型，上传一张参考图或写下想法，让 AI 设计三套配色。</p></div><button class="upload-action" id="upload"><b aria-hidden="true">↑</b> 上传模型</button></section>
+ <div class="workspace">
+  <section class="preview panel" aria-label="模型与预览">
+   <div class="panelhead"><h2><i data-icon="cube"></i>模型预览</h2><div class="model-tools"><button id="mapping" class="text-action" hidden>材质分组</button><button id="patterns" class="text-action" hidden>更换图案</button></div><span id="viewportLabel" class="light-label">3D VIEWPORT</span></div>
+   <div class="stage" id="stage"><div class="grid"></div><div class="shadow"></div>
+    <div class="stage-title"><span id="packEn"></span><strong id="packName"></strong></div>
+    <canvas id="model" tabindex="0" aria-label="三维模型，拖动或按方向键旋转"></canvas><div id="movingView" hidden></div>
+    <div class="stagebar"><span class="drag"><i data-icon="orbit"></i> 拖动旋转</span><div class="zoom"><button id="smaller" title="缩小" aria-label="缩小">−</button><button id="larger" title="放大" aria-label="放大">+</button><button id="reset" title="重置视角" aria-label="重置视角"><i data-icon="reset"></i></button></div></div>
+   </div>
+   <div id="animationBar" hidden><span id="motionStatus" role="status"></span><select id="clip" aria-label="动画片段" hidden></select><button class="text-action" id="play" hidden>播放</button></div>
+   <div class="packstrip" id="packs" aria-label="选择模型包"></div>
+  </section>
+  <section class="editor panel">
+   <div class="panelhead"><h2><i data-icon="sliders"></i>AI 配色</h2><button class="text-action" id="engineMode">设置 AI 服务</button></div>
+   <div class="form"><div class="reference-row"><button id="chooseRef" class="ref-button"><img id="refPreview" alt="参考图缩略图" hidden><span><strong id="refName">＋ 上传配色参考图</strong><small>PNG、JPG、WebP · 仅图片即可生成</small></span></button><button hidden id="clearRef" aria-label="移除参考图">移除</button><input type="file" accept="image/png,image/jpeg,image/webp" hidden id="refFile"></div><label for="prompt">配色描述（可选）</label>
+    <div class="inputwrap"><textarea id="prompt" maxlength="500" placeholder="例如：鼠尾草绿的机身，搭配奶油白，再用一点焦糖橙点缀。"></textarea><span id="count"></span></div>
+    <div class="inspire"><span>试试看</span><button>复古胶片</button><button>海盐薄荷</button><button>落日暖调</button></div>
+    <button class="primary" id="generate"><i data-icon="spark"></i><span>生成 3 套配色</span></button>
+    <p id="aiStatus" role="status"></p>
+    <button class="export" id="export"><i data-icon="download"></i>导出配色模型 <small>GLB</small></button>
+   </div>
+  </section>
+ </div>
+ <section class="results"><div class="resulthead"><h2>配色方案 <small id="resultCount">03</small></h2><span id="resultLabel">内置推荐 · 点击切换预览</span></div><div id="variants" class="variants"></div></section>
+</main>
+<dialog id="dialog"><div class="dialoghead"><h2 id="dialogTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="dialogBody"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>
